@@ -145,7 +145,7 @@ const LETTER_JSON_SCHEMA = {
           type: 'array',
           items: { type: 'string' },
           description:
-            "2 à 3 paragraphes de développement reliant les compétences et expériences réelles du CV aux besoins de l'offre.",
+            "Exactement 3 paragraphes de développement : (1) compétences réelles du CV reliées aux exigences de l'offre, (2) un projet ou une expérience précise du CV relié à un besoin ou à l'activité réelle de l'entreprise, (3) valeur ajoutée concrète et motivation étayée. Aucune formule générique sans preuve tirée du CV.",
         },
         conclusion: {
           type: 'string',
@@ -531,7 +531,8 @@ ${research.activityExcerpt.slice(0, 1800)}
 
 - Utilise ce nom d'entreprise exact dans recipient.companyName.
 ${research.city ? `- Utilise la ville "${research.city}" dans recipient.address (ville seule si l'adresse complète est inconnue, sans inventer de rue ni de numéro).` : ''}
-- Montre, en une phrase naturelle maximum dans l'introduction ou le développement, que le candidat s'est renseigné sur l'entreprise : mentionne son activité réelle ou un projet/service réellement décrit dans l'extrait ci-dessus, et relie-le honnêtement à sa motivation ou à une compétence réelle du CV.
+- Montre que le candidat s'est renseigné sur l'entreprise : dans le deuxième paragraphe de développement, relie un projet ou une compétence précise du CV à un besoin, une activité ou un service réel de l'entreprise décrit dans l'extrait ci-dessus ou dans l'offre.
+- Si l'extrait ou l'offre nomme un produit ou un service précis de l'entreprise, mentionne-le par son nom, une seule fois et de façon naturelle, dans cette phrase de liaison. Ne nomme jamais un produit ou un service absent de l'extrait et de l'offre.
 - N'invente AUCUN projet, produit, chiffre, client ou adresse qui ne figure pas dans l'extrait ou dans l'offre.
 - Ne recopie pas l'extrait mot pour mot.
 `
@@ -568,11 +569,16 @@ ${companyInstruction}
 ${candidateCityInstruction}
 QUALITÉ RÉDACTIONNELLE :
 - Rédige intégralement en français naturel, professionnel, simple et fluide.
-- La lettre doit être courte, précise et convaincante, avec une longueur cible de 150 à 190 mots maximum.
-- Structure la lettre en 3 paragraphes courts :
-  1. Introduction : présenter brièvement la candidature et le poste visé.
-  2. Développement : sélectionner uniquement les 2 ou 3 compétences les plus pertinentes du CV et les relier aux exigences de l'offre. Mentionner au maximum un ou deux projets réellement présents dans le CV.
+- La lettre doit être précise et convaincante, avec une longueur cible de 220 à 280 mots : assez développée pour prouver la valeur du candidat, sans remplissage.
+- Structure la lettre ainsi :
+  1. Introduction : présenter brièvement la candidature, le poste visé et, si une recherche d'entreprise est fournie, l'activité réelle de l'entreprise qui motive le candidat.
+  2. Développement, exactement 3 paragraphes dans bodyParagraphs :
+     a. Compétences : sélectionner uniquement les 2 ou 3 compétences les plus pertinentes du CV et les relier chacune à une exigence précise de l'offre.
+     b. Preuve par le projet : décrire un projet ou une expérience précise réellement présente dans le CV (ce qui a été réalisé, avec quelles technologies) et le relier explicitement à un besoin, une mission de l'offre ou, si une recherche d'entreprise est fournie, à l'activité ou à un produit/service nommé de l'entreprise.
+     c. Valeur ajoutée : ce que le candidat apportera concrètement à l'équipe, déduit uniquement de son parcours réel (formation, projets, compétences confirmées).
   3. Conclusion : exprimer brièvement la motivation et proposer un entretien.
+- INTERDICTION des formules génériques toutes faites : n'écris jamais des phrases comme « Rigoureux et passionné par le web », « motivé et dynamique », « esprit d'équipe » ou « je saurai m'intégrer facilement » sauf si la même phrase les rattache à une preuve concrète du CV (projet, expérience, réalisation précise). Une qualité sans preuve ne doit pas apparaître.
+- Chaque paragraphe de développement doit s'ancrer dans au moins un élément précis et vérifiable du CV : une compétence nommée, un projet nommé ou une expérience décrite. Aucun paragraphe ne doit pouvoir être recopié tel quel dans la candidature d'une autre personne.
 - Évite les longues descriptions, les répétitions, les phrases inutiles et les formules trop génériques.
 - Ne recopie pas le CV et ne répète pas toutes les compétences du candidat.
 - Ne recopie pas l'offre mot pour mot.
