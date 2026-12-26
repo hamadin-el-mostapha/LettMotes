@@ -36,7 +36,7 @@ export function FAQ() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="border-t border-[#DBEAFE] bg-white py-16 sm:py-20 dark:border-[#1E3A5F] dark:bg-[#0D172E]"
+      className="border-t border-[#BFDBFE] bg-gradient-to-b from-white to-[#EFF6FF] py-16 sm:py-20 dark:border-[#1E3A5F] dark:from-[#0D172E] dark:to-[#0B1B3A]"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
@@ -51,7 +51,7 @@ export function FAQ() {
           </p>
         </div>
 
-        <div className="mt-10 divide-y divide-[#DBEAFE] rounded-2xl border border-[#DBEAFE] bg-[#F8FAFC] dark:divide-[#1E3A5F] dark:border-[#1E3A5F] dark:bg-[#0B1224]">
+        <div className="mt-10 divide-y divide-[#DBEAFE] rounded-2xl border border-[#BFDBFE] bg-white shadow-[0_16px_36px_-24px_rgba(37,99,235,0.45)] dark:divide-[#1E3A5F] dark:border-[#1E3A5F] dark:bg-[#0B1224]">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openIndex === index;
             return (

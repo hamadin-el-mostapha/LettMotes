@@ -30,7 +30,7 @@ export function HistoryDrawer({
       onClick={onClose}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col border-l border-[#DBEAFE] bg-white shadow-2xl dark:border-[#1E3A5F] dark:bg-[#0D172E]"
+        className="flex h-full w-full max-w-md flex-col border-l border-[#BFDBFE] bg-gradient-to-b from-white to-[#EFF6FF] shadow-2xl dark:border-[#1E3A5F] dark:bg-[#0D172E]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#DBEAFE] px-5 py-4 dark:border-[#1E3A5F]">

@@ -37,7 +37,7 @@ export function LetterPreview({
 }: LetterPreviewProps) {
   if (isGenerating) {
     return (
-      <div className="flex min-h-[540px] flex-col items-center justify-center rounded-xl border border-[#DBEAFE] bg-[#F8FAFC] px-6 py-12 text-center dark:border-[#1E3A5F] dark:bg-[#0B1224]">
+      <div className="flex min-h-[540px] flex-col items-center justify-center rounded-xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] to-[#E0F2FE] px-6 py-12 text-center dark:border-[#1E3A5F] dark:bg-[#0B1224]">
         <div
           aria-hidden="true"
           className="h-10 w-10 animate-spin rounded-full border-[3px] border-[#DBEAFE] border-t-[#2563EB] dark:border-[#1E3A5F] dark:border-t-[#60A5FA]"
@@ -54,7 +54,7 @@ export function LetterPreview({
 
   if (!letter) {
     return (
-      <div className="flex min-h-[540px] flex-col items-center justify-center rounded-xl border border-[#DBEAFE] bg-[#F8FAFC] px-6 py-12 text-center dark:border-[#1E3A5F] dark:bg-[#0B1224]">
+      <div className="flex min-h-[540px] flex-col items-center justify-center rounded-xl border border-[#BFDBFE] bg-gradient-to-br from-[#EFF6FF] to-[#E0F2FE] px-6 py-12 text-center dark:border-[#1E3A5F] dark:bg-[#0B1224]">
         {/* Aperçu silencieux d'une feuille A4 structurée */}
         <div
           aria-hidden="true"
@@ -109,7 +109,7 @@ export function LetterPreview({
       <div className="rounded-xl border border-[#DBEAFE] bg-[#F1F5F9] p-3 sm:p-6 dark:border-[#1E3A5F] dark:bg-[#0B1224]">
         <article
           aria-label="Aperçu A4 de votre lettre de motivation"
-          className={`a4-paper mx-auto flex min-h-[680px] w-full max-w-[680px] flex-col rounded-md border border-[#E2E8F0] bg-white px-6 py-8 text-[#0F172A] shadow-[0_18px_40px_-24px_rgba(23,37,84,0.3)] sm:px-12 sm:py-12 ${fontClass}`}
+          className={`a4-paper mx-auto flex min-h-[680px] w-full max-w-[680px] flex-col rounded-md border border-[#E2E8F0] bg-white px-6 py-8 text-[#0F172A] shadow-[0_24px_50px_-24px_rgba(37,99,235,0.5)] ring-1 ring-[#BFDBFE] sm:px-12 sm:py-12 ${fontClass}`}
         >
           {/* 1. Coordonnées de l'expéditeur */}
           <div className="text-[13.5px] leading-relaxed">

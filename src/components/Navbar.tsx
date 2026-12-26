@@ -7,7 +7,7 @@ interface NavbarProps {
 
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DBEAFE] bg-white/90 backdrop-blur-md dark:border-[#1E3A5F] dark:bg-[#0B1224]/90">
+    <header className="sticky top-0 z-40 border-b border-[#BFDBFE] bg-white/85 shadow-[0_8px_30px_-18px_rgba(37,99,235,0.5)] backdrop-blur-md dark:border-[#1E3A5F] dark:bg-[#0B1224]/90">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1 : Logo LettMotes */}
         <a
@@ -16,7 +16,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white shadow-md shadow-[#2563EB]/40"
           >
             <svg viewBox="0 0 24 24" fill="none" className="h-4.5 w-4.5" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />

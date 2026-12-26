@@ -27,7 +27,7 @@ export function Features() {
   return (
     <section
       aria-labelledby="features-heading"
-      className="border-t border-[#DBEAFE] bg-white py-14 sm:py-16 dark:border-[#1E3A5F] dark:bg-[#0D172E]"
+      className="border-t border-[#BFDBFE] bg-gradient-to-b from-white to-[#EFF6FF] py-14 sm:py-16 dark:border-[#1E3A5F] dark:from-[#0D172E] dark:to-[#0B1B3A]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
@@ -43,9 +43,9 @@ export function Features() {
           {BENEFITS.map(({ title, description, icon: Icon }) => (
             <div
               key={title}
-              className="rounded-2xl border border-[#DBEAFE] bg-[#F8FAFC] p-6 transition-colors hover:border-[#93C5FD] dark:border-[#1E3A5F] dark:bg-[#0B1224] dark:hover:border-[#2563EB]/60"
+              className="rounded-2xl border border-[#BFDBFE] bg-white p-6 shadow-[0_16px_36px_-24px_rgba(37,99,235,0.45)] transition hover:-translate-y-0.5 hover:border-[#60A5FA] hover:shadow-[0_22px_42px_-22px_rgba(37,99,235,0.55)] dark:border-[#1E3A5F] dark:bg-[#0B1224] dark:hover:border-[#2563EB]/60"
             >
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] dark:bg-[#172B4D] dark:text-[#60A5FA]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white shadow-md shadow-[#2563EB]/35">
                 <Icon className="h-5 w-5" strokeWidth={2} />
               </span>
               <h3 className="mt-4 text-base font-semibold text-[#172554] dark:text-white">

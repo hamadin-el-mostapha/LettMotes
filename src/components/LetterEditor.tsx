@@ -58,7 +58,7 @@ export function LetterEditor({
   };
 
   return (
-    <div className="space-y-6 rounded-xl border border-[#DBEAFE] bg-white p-4 sm:p-6 dark:border-[#1E3A5F] dark:bg-[#0D172E]">
+    <div className="space-y-6 rounded-xl border border-[#BFDBFE] bg-white p-4 shadow-[0_16px_36px_-24px_rgba(37,99,235,0.45)] sm:p-6 dark:border-[#1E3A5F] dark:bg-[#0D172E]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DBEAFE] pb-3 dark:border-[#1E3A5F]">
         <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
           Toutes vos modifications sont immédiatement synchronisées avec l&apos;aperçu et les exports PDF / Word.

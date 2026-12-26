@@ -4,7 +4,7 @@ export function Hero() {
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden border-b border-[#DBEAFE] bg-white dark:border-[#1E3A5F] dark:bg-[#0D172E]"
+      className="relative overflow-hidden border-b border-[#BFDBFE] bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE] dark:border-[#1E3A5F] dark:from-[#0D172E] dark:via-[#0B1B3A] dark:to-[#102A52]"
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
@@ -17,7 +17,7 @@ export function Hero() {
 
             <h1 className="mt-5 text-[clamp(2.25rem,4.2vw,3.5rem)] font-extrabold leading-[1.08] tracking-tight text-[#172554] dark:text-white">
               Votre CV + l&apos;offre d&apos;emploi ={' '}
-              <span className="text-[#2563EB] dark:text-[#60A5FA]">
+              <span className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] bg-clip-text text-transparent dark:from-[#60A5FA] dark:via-[#38BDF8] dark:to-[#7DD3FC]">
                 une lettre qui convainc
               </span>
             </h1>
@@ -29,7 +29,7 @@ export function Hero() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#workspace"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0D172E]"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/35 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0D172E]"
               >
                 Créer ma lettre maintenant
                 <ArrowDownRight className="h-4 w-4" strokeWidth={2.2} />
@@ -55,7 +55,7 @@ export function Hero() {
           <div className="flex items-stretch lg:col-span-6">
             <div
               aria-hidden="true"
-              className="relative flex w-full flex-col justify-center overflow-hidden rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF] p-6 sm:p-8 dark:border-[#1E3A5F] dark:bg-[#111E38]"
+              className="relative flex w-full flex-col justify-center overflow-hidden rounded-2xl border border-[#BFDBFE] bg-gradient-to-br from-white via-[#EFF6FF] to-[#E0F2FE] p-6 shadow-[0_24px_50px_-28px_rgba(37,99,235,0.55)] sm:p-8 dark:border-[#244169] dark:from-[#111E38] dark:via-[#0F2447] dark:to-[#0C2A45]"
             >
               {/* Grille géométrique subtile en arrière-plan */}
               <svg
@@ -153,7 +153,7 @@ export function Hero() {
                         Objet : Candidature au poste visé
                       </p>
                     </div>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2563EB] text-white">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] text-white shadow-md shadow-[#2563EB]/40">
                       <FileCheck2 className="h-4 w-4" strokeWidth={2} />
                     </span>
                   </div>

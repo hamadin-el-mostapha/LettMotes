@@ -60,7 +60,7 @@ export function CVUpload({ file, onFileChange, disabled }: CVUploadProps) {
     <div className="space-y-2.5">
       <div className="flex items-baseline justify-between gap-2">
         <label className="text-sm font-semibold text-[#172554] dark:text-white">
-          1. Importer votre CV
+          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] align-middle text-xs font-bold text-white shadow-md shadow-[#2563EB]/35">1</span>Importer votre CV
         </label>
         <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
           PDF ou DOCX · Max 5 Mo
@@ -99,7 +99,7 @@ export function CVUpload({ file, onFileChange, disabled }: CVUploadProps) {
               : 'border-[#BFDBFE] bg-[#F8FAFC] hover:border-[#2563EB]/70 hover:bg-[#EFF6FF]/60 dark:border-[#244169] dark:bg-[#0B1224] dark:hover:border-[#60A5FA]/70 dark:hover:bg-[#111E38]'
           } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] dark:bg-[#172B4D] dark:text-[#60A5FA]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] text-white shadow-md shadow-[#2563EB]/35">
             <UploadCloud className="h-5 w-5" strokeWidth={1.9} />
           </span>
           <p className="mt-3 text-sm font-medium text-[#172554] dark:text-white">

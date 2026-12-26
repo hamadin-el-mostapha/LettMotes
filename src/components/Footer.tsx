@@ -3,7 +3,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#DBEAFE] bg-[#172554] text-[#CBD5E1] dark:border-[#1E3A5F] dark:bg-[#070C18]">
+    <footer className="border-t border-[#2563EB]/40 bg-gradient-to-br from-[#172554] via-[#1E3A8A] to-[#075985] text-[#DBEAFE] dark:border-[#1E3A5F] dark:from-[#070C18] dark:via-[#0B1B3A] dark:to-[#082F49]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-3">
 

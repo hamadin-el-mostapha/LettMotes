@@ -69,7 +69,7 @@ export function JobOffer({
           htmlFor="job-offer-textarea"
           className="text-sm font-semibold text-[#172554] dark:text-white"
         >
-          2. Ajouter l&apos;offre d&apos;emploi
+          <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] align-middle text-xs font-bold text-white shadow-md shadow-[#2563EB]/35">2</span>Ajouter l&apos;offre d&apos;emploi
         </label>
 
         {/* Sélecteur segmenté Coller / Fichier */}
@@ -156,7 +156,7 @@ export function JobOffer({
                   : 'border-[#BFDBFE] bg-[#F8FAFC] hover:border-[#2563EB]/70 hover:bg-[#EFF6FF]/60 dark:border-[#244169] dark:bg-[#0B1224] dark:hover:border-[#60A5FA]/70 dark:hover:bg-[#111E38]'
               }`}
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB] dark:bg-[#172B4D] dark:text-[#60A5FA]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] text-white shadow-md shadow-[#2563EB]/35">
                 <UploadCloud className="h-5 w-5" strokeWidth={1.9} />
               </span>
               <p className="mt-2.5 text-sm font-medium text-[#172554] dark:text-white">

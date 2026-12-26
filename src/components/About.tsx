@@ -26,7 +26,7 @@ export function About() {
     <section
       id="a-propos"
       aria-labelledby="about-heading"
-      className="border-t border-[#DBEAFE] bg-[#F8FAFC] py-16 sm:py-20 dark:border-[#1E3A5F] dark:bg-[#0B1224]"
+      className="border-t border-[#BFDBFE] bg-gradient-to-b from-[#EFF6FF] to-white py-16 sm:py-20 dark:border-[#1E3A5F] dark:from-[#0B1B3A] dark:to-[#0B1224]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
@@ -41,7 +41,7 @@ export function About() {
               Rédiger une lettre de motivation convaincante pour chaque candidature demande du temps et de la justesse. LettMotes vous accompagne dans cette étape en structurant un courrier professionnel fidèle à votre véritable parcours.
             </p>
             <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#DBEAFE] bg-white p-4 dark:border-[#1E3A5F] dark:bg-[#0D172E]">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB] dark:bg-[#172B4D] dark:text-[#60A5FA]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] text-white shadow-md shadow-[#2563EB]/35">
                 <ShieldCheck className="h-4.5 w-4.5" strokeWidth={2} />
               </span>
               <div>
@@ -56,11 +56,11 @@ export function About() {
           </div>
 
           <div className="lg:col-span-7">
-            <ol className="divide-y divide-[#DBEAFE] rounded-2xl border border-[#DBEAFE] bg-white px-6 dark:divide-[#1E3A5F] dark:border-[#1E3A5F] dark:bg-[#0D172E]">
+            <ol className="divide-y divide-[#DBEAFE] rounded-2xl border border-[#BFDBFE] bg-white px-6 shadow-[0_16px_36px_-24px_rgba(37,99,235,0.45)] dark:divide-[#1E3A5F] dark:border-[#1E3A5F] dark:bg-[#0D172E]">
               {STEPS.map((step) => (
                 <li key={step.num} className="flex gap-5 py-6">
-                  <span className="shrink-0 font-sans text-lg font-bold text-[#2563EB] tabular-nums dark:text-[#60A5FA]">
-                    {step.num}.
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1D4ED8] to-[#0EA5E9] font-sans text-sm font-bold text-white shadow-md shadow-[#2563EB]/35 tabular-nums">
+                    {step.num}
                   </span>
                   <div>
                     <h3 className="text-base font-semibold text-[#172554] dark:text-white">
