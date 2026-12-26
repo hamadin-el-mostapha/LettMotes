@@ -15,7 +15,11 @@ import {
   generateCoverLetterWithGemini,
   analyzeCompatibilityWithGemini,
 } from './server/geminiService.ts';
-import type { WritingTone } from './src/types/letter.ts';
+import { researchCompany } from './server/companyResearch.ts';
+import type {
+  CompanyResearchResult,
+  WritingTone,
+} from './src/types/letter.ts';
 
 
 
@@ -271,6 +275,78 @@ app.post(
 );
 
 
+// Recherche automatique de l'entreprise : le serveur cherche le site
+// officiel, le lit, et localise la ville via OpenStreetMap Nominatim
+// (API gratuite sans clé). Même protection d'origine que les autres
+// routes POST /api, et limite de débit dédiée (mêmes seuils que l'IA,
+// sans consommer le quota Gemini).
+const researchBuckets = new Map<string, number[]>();
+function checkResearchRateLimit(ip: string): number {
+  const now = Date.now();
+  const timestamps = (researchBuckets.get(ip) || []).filter(
+    (ts) => now - ts < DAILY_WINDOW_MS
+  );
+  const recent = timestamps.filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX_REQUESTS) {
+    researchBuckets.set(ip, timestamps);
+    return Math.ceil((RATE_WINDOW_MS - (now - recent[0])) / 1000);
+  }
+  if (timestamps.length >= DAILY_MAX_REQUESTS) {
+    researchBuckets.set(ip, timestamps);
+    return Math.ceil((DAILY_WINDOW_MS - (now - timestamps[0])) / 1000);
+  }
+  timestamps.push(now);
+  researchBuckets.set(ip, timestamps);
+  return 0;
+}
+
+app.post('/api/company-research', async (req: Request, res: Response) => {
+  const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+  const retryAfter = checkResearchRateLimit(clientIp);
+  if (retryAfter > 0) {
+    res.setHeader('Retry-After', String(retryAfter));
+    res.status(429).json({
+      error: 'Limite temporaire atteinte. Veuillez patienter avant de réessayer.',
+    });
+    return;
+  }
+
+  const companyName =
+    typeof req.body?.companyName === 'string'
+      ? req.body.companyName.trim().slice(0, 120)
+      : '';
+  const city =
+    typeof req.body?.city === 'string' ? req.body.city.trim().slice(0, 80) : '';
+  const candidateCity =
+    typeof req.body?.candidateCity === 'string'
+      ? req.body.candidateCity.trim().slice(0, 80)
+      : '';
+
+  if (companyName.length < 2) {
+    res.status(400).json({
+      error: "Veuillez indiquer le nom de l'entreprise à rechercher.",
+    });
+    return;
+  }
+  // Le nom est un texte de recherche, jamais une URL à récupérer (anti-SSRF)
+  if (/^https?:\/\//i.test(companyName) || companyName.includes('://')) {
+    res.status(400).json({
+      error: "Indiquez le nom de l'entreprise, pas une adresse web.",
+    });
+    return;
+  }
+
+  try {
+    const result = await researchCompany({ companyName, city, candidateCity });
+    res.json({ research: result });
+  } catch (error) {
+    console.error('[LettMotes Company Research Error]', error);
+    res.status(500).json({
+      error: "La recherche sur l'entreprise a échoué. Vous pouvez générer la lettre sans elle.",
+    });
+  }
+});
+
 app.post(
   '/api/generate-letter',
   (req: Request, res: Response, next: NextFunction) => {
@@ -362,6 +438,41 @@ if (typeof rawConfirmedSkills === 'string') {
     confirmedSkills = [];
   }
 }
+      // Faits de recherche entreprise confirmés par le candidat (optionnel,
+      // strictement bornés : le serveur ne fait confiance à aucun champ)
+      let companyResearch: CompanyResearchResult | null = null;
+      const rawResearch = req.body?.companyResearch;
+      if (typeof rawResearch === 'string' && rawResearch.length <= 6000) {
+        try {
+          const parsed: unknown = JSON.parse(rawResearch);
+          if (parsed && typeof parsed === 'object') {
+            const r = parsed as Record<string, unknown>;
+            const str = (v: unknown, max: number) =>
+              typeof v === 'string' ? v.trim().slice(0, max) : '';
+            companyResearch = {
+              found: r.found === true,
+              companyName: str(r.companyName, 120),
+              websiteUrl: str(r.websiteUrl, 300),
+              activityExcerpt: str(r.activityExcerpt, 1800),
+              city: str(r.city, 80),
+              region: str(r.region, 80),
+              country: str(r.country, 80),
+              addressLine: str(r.addressLine, 160),
+              candidateCity: str(r.candidateCity, 80),
+              sourceUrls: Array.isArray(r.sourceUrls)
+                ? r.sourceUrls
+                    .filter((u): u is string => typeof u === 'string')
+                    .slice(0, 4)
+                : [],
+              message: '',
+            };
+            if (!companyResearch.companyName) companyResearch = null;
+          }
+        } catch {
+          companyResearch = null;
+        }
+      }
+
       const cvDocument = await validateAndExtractDocument(cvFile, 'CV');
 
       let jobOfferText = rawJobOfferText;
@@ -393,7 +504,8 @@ if (typeof rawConfirmedSkills === 'string') {
             jobOfferPdfFallback,
             tone,
             regenerationNote,
-             confirmedSkills ,
+            confirmedSkills,
+            companyResearch,
           }),
           new Promise<never>((_, reject) => {
             controller.signal.addEventListener('abort', () => {

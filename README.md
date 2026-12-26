@@ -13,6 +13,10 @@ lettre de motivation française personnalisée, modifiable et exportable en
 - Offre d'emploi collée en texte ou importée en fichier
 - Analyse de compatibilité avant génération, avec confirmation des
   compétences que vous possédez sans les avoir écrites dans le CV
+- Recherche automatique de l'entreprise : le nom est extrait de l'offre
+  (modifiable si l'IA se trompe), le site officiel est cherché et lu par
+  le serveur pour personnaliser la lettre avec son activité réelle, et
+  la ville est localisée via l'API gratuite OpenStreetMap Nominatim
 - Trois tons d'écriture : Classique, Dynamique, Exécutif
 - Aperçu A4 éditable, historique local des lettres, mode sombre
 - Export PDF et Word
@@ -27,6 +31,9 @@ lettre de motivation française personnalisée, modifiable et exportable en
   quotidienne) et refus des appels API venant d'autres sites
 - L'IA n'invente aucune compétence ni expérience : elle utilise uniquement
   le contenu du CV et de l'offre, et signale les informations manquantes
+- La recherche d'entreprise est protégée contre les requêtes vers des
+  adresses internes (SSRF) : protocoles et IP privées bloqués, chaque
+  redirection revalidée, délai et taille de réponse bornés
 
 ## Stack technique
 
