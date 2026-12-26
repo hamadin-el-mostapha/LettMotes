@@ -5,10 +5,12 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
   --color-brand-primary: #2563eb;
+  --color-brand-royal: #1d4ed8;
+  --color-brand-sky: #0ea5e9;
   --color-brand-navy: #172554;
   --color-brand-light: #eff6ff;
-  --color-brand-border: #dbeafe;
-  --color-brand-bg: #f8fafc;
+  --color-brand-border: #bfdbfe;
+  --color-brand-bg: #eff6ff;
   --color-brand-muted: #64748b;
 }
 
@@ -24,6 +26,12 @@
 
   body {
     overflow-x: hidden;
+    background-color: #eff6ff;
+  }
+
+  ::selection {
+    background-color: #bfdbfe;
+    color: #172554;
   }
 }
 

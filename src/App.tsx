@@ -494,7 +494,7 @@ const [researchError, setResearchError] = useState<string | null>(null);
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#172554] dark:bg-[#0B1224] dark:text-[#F1F5F9]">
+    <div className="min-h-screen bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-white text-[#172554] dark:from-[#0B1224] dark:via-[#0B1224] dark:to-[#0D172E] dark:text-[#F1F5F9]">
       <Navbar
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
@@ -512,7 +512,7 @@ const [researchError, setResearchError] = useState<string | null>(null);
           <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
             {/* COLONNE GAUCHE : Entrées et génération */}
             <div className="lg:col-span-5 lg:sticky lg:top-24">
-              <div className="rounded-2xl border border-[#DBEAFE] bg-white p-5 shadow-[0_12px_36px_-24px_rgba(23,37,84,0.22)] sm:p-6 dark:border-[#1E3A5F] dark:bg-[#0D172E]">
+              <div className="rounded-2xl border border-[#BFDBFE] bg-white p-5 shadow-[0_20px_45px_-24px_rgba(37,99,235,0.45)] sm:p-6 dark:border-[#1E3A5F] dark:bg-[#0D172E]">
                 <div className="flex items-start justify-between gap-3 border-b border-[#EFF6FF] pb-4 dark:border-[#1E3A5F]">
                   <div>
                     <h2 className="text-lg font-bold tracking-tight text-[#172554] sm:text-xl dark:text-white">
@@ -565,7 +565,7 @@ const [researchError, setResearchError] = useState<string | null>(null);
     </div>
 
     <div>
-      <p className="mb-2 text-xs font-semibold text-green-700 dark:text-green-400">
+      <p className="mb-2 text-xs font-semibold text-[#1D4ED8] dark:text-[#7DD3FC]">
         Compétences correspondantes
       </p>
 
@@ -574,7 +574,7 @@ const [researchError, setResearchError] = useState<string | null>(null);
           {compatibilityAnalysis.matchedSkills.map((skill) => (
             <span
               key={skill}
-              className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300"
+              className="rounded-full border border-[#BFDBFE] bg-gradient-to-r from-[#EFF6FF] to-[#E0F2FE] px-2.5 py-1 text-xs font-semibold text-[#1D4ED8] dark:border-[#244169] dark:from-[#172B4D] dark:to-[#0C2A45] dark:text-[#7DD3FC]"
             >
               {skill}
             </span>
@@ -797,7 +797,7 @@ const [researchError, setResearchError] = useState<string | null>(null);
       type="button"
       disabled={isGenerating || isAnalyzing}
       onClick={handleAnalyze}
-      className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 dark:focus-visible:ring-offset-[#0D172E]"
+      className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 dark:focus-visible:ring-offset-[#0D172E]"
     >
       {isAnalyzing ? (
         <>
@@ -816,7 +816,7 @@ const [researchError, setResearchError] = useState<string | null>(null);
       type="button"
       disabled={isGenerating || isAnalyzing}
       onClick={() => handleGenerate(false)}
-      className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 dark:focus-visible:ring-offset-[#0D172E]"
+      className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0EA5E9] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 dark:focus-visible:ring-offset-[#0D172E]"
     >
       {isGenerating ? (
         <>
@@ -847,7 +847,7 @@ const [researchError, setResearchError] = useState<string | null>(null);
 
             {/* COLONNE DROITE : Aperçu A4, Édition et Export */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-[#DBEAFE] bg-white p-5 shadow-[0_12px_36px_-24px_rgba(23,37,84,0.22)] sm:p-6 dark:border-[#1E3A5F] dark:bg-[#0D172E]">
+              <div className="rounded-2xl border border-[#BFDBFE] bg-white p-5 shadow-[0_20px_45px_-24px_rgba(37,99,235,0.45)] sm:p-6 dark:border-[#1E3A5F] dark:bg-[#0D172E]">
                 {/* En-tête de la carte */}
                 <div className="flex flex-col gap-4 border-b border-[#EFF6FF] pb-4 dark:border-[#1E3A5F]">
                   <div className="flex flex-wrap items-center justify-between gap-3">
