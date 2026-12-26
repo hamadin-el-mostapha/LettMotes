@@ -90,7 +90,7 @@ export function LetterPreview({
         <p className="mt-2 max-w-md text-xs leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
           Importez votre CV et ajoutez l&apos;offre d&apos;emploi à gauche, puis cliquez sur{' '}
           <strong className="font-semibold text-[#172554] dark:text-[#E2E8F0]">
-            Générer ma lettre
+            Analyser mon profil
           </strong>
           . Vous pourrez ensuite la modifier librement avant l&apos;export PDF ou Word.
         </p>

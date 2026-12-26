@@ -3,22 +3,22 @@ import { Award, MousePointerClick, Target, Zap } from 'lucide-react';
 const BENEFITS = [
   {
     title: 'Rapide & Efficace',
-    description: 'Votre lettre en quelques secondes.',
+    description: 'Analyse de compatibilité et lettre complète en moins d\'une minute, sans page blanche.',
     icon: Zap,
   },
   {
     title: 'Personnalisée',
-    description: "Selon votre profil et l'offre.",
+    description: "Chaque lettre relie vos vraies compétences aux exigences de l'offre visée, sans rien inventer.",
     icon: Target,
   },
   {
     title: 'Professionnelle',
-    description: 'Un style impeccable.',
+    description: 'Structure française complète, trois tons au choix et relecture libre avant export.',
     icon: Award,
   },
   {
     title: 'Simple à utiliser',
-    description: 'Aucune compétence technique nécessaire.',
+    description: 'Importez votre CV, collez l\'offre, téléchargez en PDF ou Word. Aucune inscription.',
     icon: MousePointerClick,
   },
 ];

@@ -1,4 +1,4 @@
-
+import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -46,34 +46,38 @@ export function Footer() {
               Contact & Réseaux sociaux
             </h3>
 
-            <div className="flex flex-col gap-3 text-sm">
-              <a href="tel:0775905579" className="transition-colors hover:text-white">
-                Téléphone : 0775905579
+            <div className="flex flex-col items-center gap-3 text-sm sm:items-start">
+              <a href="tel:0775905579" className="inline-flex items-center gap-2.5 transition-colors hover:text-white">
+                <Phone className="h-4 w-4 text-[#93C5FD]" strokeWidth={2} />
+                0775905579
               </a>
 
               <a
                 href="mailto:hamadinelmostapha@gmail.com"
-                className="break-all transition-colors hover:text-white"
+                className="inline-flex items-center gap-2.5 break-all transition-colors hover:text-white"
               >
-                Email : hamadinelmostapha@gmail.com
+                <Mail className="h-4 w-4 shrink-0 text-[#93C5FD]" strokeWidth={2} />
+                hamadinelmostapha@gmail.com
               </a>
 
               <a
                 href="https://github.com/hamadin-el-mostapha"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
               >
-                GitHub :https://github.com/hamadin-el-mostapha
+                <Github className="h-4 w-4 text-[#93C5FD]" strokeWidth={2} />
+                GitHub — hamadin-el-mostapha
               </a>
 
               <a
                 href="https://www.linkedin.com/in/hamadin-el-mostapha-b40749457"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-white"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
               >
-                LinkedIn : https://www.linkedin.com/in/hamadin-el-mostapha-b40749457
+                <Linkedin className="h-4 w-4 text-[#93C5FD]" strokeWidth={2} />
+                LinkedIn — Hamadin El Mostapha
               </a>
             </div>
           </div>

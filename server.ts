@@ -25,27 +25,41 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-// Rate limiter simple en mémoire (15 générations / 10 minutes par IP)
+// Rate limiter en mémoire : 15 requêtes IA / 10 minutes et 40 / jour par IP.
+// Protège le quota Gemini contre les abus (chaque analyse/génération coûte un appel IA).
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 15;
+const DAILY_WINDOW_MS = 24 * 60 * 60 * 1000;
+const DAILY_MAX_REQUESTS = 40;
 const rateBuckets = new Map<string, number[]>();
 
-function checkRateLimit(ip: string): boolean {
+// Retourne 0 si la requête est autorisée, sinon le nombre de secondes à attendre.
+function checkRateLimit(ip: string): number {
   const now = Date.now();
-  const timestamps = (rateBuckets.get(ip) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
-  if (timestamps.length >= RATE_MAX_REQUESTS) {
+  const timestamps = (rateBuckets.get(ip) || []).filter(
+    (ts) => now - ts < DAILY_WINDOW_MS
+  );
+
+  const recent = timestamps.filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX_REQUESTS) {
     rateBuckets.set(ip, timestamps);
-    return false;
+    return Math.ceil((RATE_WINDOW_MS - (now - recent[0])) / 1000);
   }
+
+  if (timestamps.length >= DAILY_MAX_REQUESTS) {
+    rateBuckets.set(ip, timestamps);
+    return Math.ceil((DAILY_WINDOW_MS - (now - timestamps[0])) / 1000);
+  }
+
   timestamps.push(now);
   rateBuckets.set(ip, timestamps);
-  return true;
+  return 0;
 }
 
 setInterval(() => {
   const now = Date.now();
   for (const [ip, timestamps] of rateBuckets.entries()) {
-    const active = timestamps.filter((ts) => now - ts < RATE_WINDOW_MS);
+    const active = timestamps.filter((ts) => now - ts < DAILY_WINDOW_MS);
     if (active.length === 0) {
       rateBuckets.delete(ip);
     } else {
@@ -71,6 +85,44 @@ const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(express.json({ limit: '100kb' }));
+
+// En-têtes de sécurité sur toutes les réponses de l'API
+app.use('/api', (_req: Request, res: Response, next: NextFunction) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
+
+// Empêche d'autres sites d'appeler l'API depuis le navigateur de leurs visiteurs
+// (protection du quota Gemini). Les navigateurs envoient toujours Origin sur un POST.
+const ALLOWED_ORIGIN_HOSTS = new Set(['lettmotes.vercel.app']);
+app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+  if (req.method !== 'POST') {
+    next();
+    return;
+  }
+  const origin = req.headers.origin;
+  if (!origin) {
+    next();
+    return;
+  }
+  let originHost = '';
+  try {
+    originHost = new URL(origin).host;
+  } catch {
+    res.status(403).json({ error: 'Origine de requête non autorisée.' });
+    return;
+  }
+  const isLocal =
+    originHost.startsWith('localhost') || originHost.startsWith('127.0.0.1');
+  if (isLocal || originHost === req.headers.host || ALLOWED_ORIGIN_HOSTS.has(originHost)) {
+    next();
+    return;
+  }
+  res.status(403).json({ error: 'Origine de requête non autorisée.' });
+});
 
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok' });
@@ -111,7 +163,9 @@ app.post(
   async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
 
-    if (!checkRateLimit(clientIp)) {
+    const retryAfter = checkRateLimit(clientIp);
+    if (retryAfter > 0) {
+      res.setHeader('Retry-After', String(retryAfter));
       res.status(429).json({
         error: 'Limite temporaire atteinte. Veuillez patienter avant de réessayer.',
       });
@@ -247,7 +301,9 @@ app.post(
   },
   async (req: Request, res: Response) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
-    if (!checkRateLimit(clientIp)) {
+    const retryAfter = checkRateLimit(clientIp);
+    if (retryAfter > 0) {
+      res.setHeader('Retry-After', String(retryAfter));
       res.status(429).json({
         error:
           'Vous avez atteint la limite temporaire de générations. Merci de patienter quelques minutes avant de réessayer.',

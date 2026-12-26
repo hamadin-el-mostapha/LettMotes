@@ -10,13 +10,17 @@ export function Hero() {
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Colonne gauche : texte & CTA */}
           <div className="flex flex-col justify-center lg:col-span-6">
-            <h1 className="text-[clamp(2.5rem,4.5vw,3.75rem)] font-extrabold leading-[1.06] tracking-tight text-[#172554] dark:text-white">
-              LettMotes
-            </h1>
-
-            <p className="mt-4 max-w-xl text-xl font-semibold leading-snug text-[#2563EB] sm:text-2xl dark:text-[#60A5FA]">
-              Votre CV + Offre d&apos;emploi = Lettre parfaite !
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8] dark:border-[#244169] dark:bg-[#111E38] dark:text-[#93C5FD]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]" />
+              LettMotes — Générateur de lettres de motivation IA
             </p>
+
+            <h1 className="mt-5 text-[clamp(2.25rem,4.2vw,3.5rem)] font-extrabold leading-[1.08] tracking-tight text-[#172554] dark:text-white">
+              Votre CV + l&apos;offre d&apos;emploi ={' '}
+              <span className="text-[#2563EB] dark:text-[#60A5FA]">
+                une lettre qui convainc
+              </span>
+            </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-[17px] dark:text-[#CBD5E1]">
               Notre IA analyse votre CV et l&apos;offre d&apos;emploi pour créer une lettre de motivation personnalisée, professionnelle et convaincante.
@@ -32,11 +36,19 @@ export function Hero() {
               </a>
               <a
                 href="#a-propos"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-[#172554] transition-colors hover:text-[#2563EB] hover:underline hover:underline-offset-4 dark:text-[#E2E8F0] dark:hover:text-[#60A5FA]"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border border-[#BFDBFE] bg-white px-5 py-3 text-sm font-semibold text-[#172554] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:border-[#244169] dark:bg-transparent dark:text-[#E2E8F0] dark:hover:border-[#60A5FA] dark:hover:text-[#60A5FA] dark:focus-visible:ring-offset-[#0D172E]"
               >
                 Comment ça fonctionne
               </a>
             </div>
+
+            <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-medium text-[#475569] dark:text-[#94A3B8]">
+              <span>Sans inscription</span>
+              <span aria-hidden="true" className="text-[#93C5FD]">·</span>
+              <span>Votre CV n&apos;est jamais stocké</span>
+              <span aria-hidden="true" className="text-[#93C5FD]">·</span>
+              <span>Export PDF &amp; Word</span>
+            </p>
           </div>
 
           {/* Colonne droite : illustration éditoriale vectorielle nette en bleu et blanc */}
