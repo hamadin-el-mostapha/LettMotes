@@ -1,6 +1,0 @@
-{
-  "name": "LettMotes",
-  "description": "Générateur intelligent de lettres de motivation personnalisées en français à partir de votre CV et d'une offre d'emploi.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

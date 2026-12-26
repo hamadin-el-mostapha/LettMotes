@@ -57,6 +57,54 @@ function hasZipMagicBytes(buffer: Buffer): boolean {
   );
 }
 
+// Garde anti « zip bomb » : un DOCX est un ZIP, 5 Mo compressés peuvent
+// cacher des centaines de Mo décompressés et saturer la mémoire du serveur.
+// On lit le répertoire central du ZIP sans rien décompresser.
+const MAX_DOCX_ENTRIES = 200;
+const MAX_DOCX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024; // 50 Mo
+
+function inspectDocxArchive(buffer: Buffer, label: string): void {
+  // Chercher l'End Of Central Directory (signature PK\x05\x06) en fin de fichier
+  const searchStart = Math.max(0, buffer.length - 65557);
+  let eocd = -1;
+  for (let i = buffer.length - 22; i >= searchStart; i--) {
+    if (buffer.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) {
+    throw new DocumentValidationError(
+      `Le contenu du fichier ${label} ne correspond pas à un document Word (.docx) valide.`
+    );
+  }
+  const totalEntries = buffer.readUInt16LE(eocd + 10);
+  if (totalEntries > MAX_DOCX_ENTRIES) {
+    throw new DocumentValidationError(
+      `Le fichier ${label} contient trop d'éléments internes et a été refusé par sécurité.`
+    );
+  }
+  let offset = buffer.readUInt32LE(eocd + 16);
+  let totalUncompressed = 0;
+  for (let n = 0; n < totalEntries; n++) {
+    if (offset + 46 > buffer.length || buffer.readUInt32LE(offset) !== 0x02014b50) break;
+    const uncompressedSize = buffer.readUInt32LE(offset + 24);
+    const nameLength = buffer.readUInt16LE(offset + 28);
+    const extraLength = buffer.readUInt16LE(offset + 30);
+    const commentLength = buffer.readUInt16LE(offset + 32);
+    const name = buffer.subarray(offset + 46, offset + 46 + nameLength).toString('utf8');
+    if (name.toLowerCase().includes('vbaproject')) {
+      throw new DocumentValidationError(
+        `Le fichier ${label} contient des macros et a été refusé par sécurité.`
+      );
+    }
+    totalUncompressed += uncompressedSize;
+    if (totalUncompressed > MAX_DOCX_UNCOMPRESSED_BYTES) {
+      throw new DocumentValidationError(
+        `Le fichier ${label} est anormalement volumineux une fois décompressé et a été refusé par sécurité.`
+      );
+    }
+    offset += 46 + nameLength + extraLength + commentLength;
+  }
+}
+
 function normalizeExtractedText(raw: string): string {
   return raw
     .replace(/\u0000/g, '')
@@ -124,6 +172,10 @@ export async function validateAndExtractDocument(
     throw new DocumentValidationError(
       `Le contenu du fichier ${label} ne correspond pas à un document Word (.docx) valide.`
     );
+  }
+
+  if (detectedType === 'docx') {
+    inspectDocxArchive(file.buffer, label);
   }
 
   // Vérification souple du MIME (certains navigateurs envoient un MIME générique)

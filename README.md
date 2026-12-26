@@ -1,20 +1,63 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# LettMotes — Générateur de lettres de motivation IA
 
-# Run and deploy your AI Studio app
+**Démo en ligne : https://lettmotes.vercel.app**
 
-This contains everything you need to run your app locally.
+LettMotes analyse votre CV et une offre d'emploi, évalue leur compatibilité
+(compétences correspondantes, compétences non mentionnées), puis génère une
+lettre de motivation française personnalisée, modifiable et exportable en
+**PDF** ou **Word (.docx)**.
 
-View your app in AI Studio: https://ai.studio/apps/b6a50828-caf1-4ceb-ae31-6e03028f964a
+## Fonctionnalités
 
-## Run Locally
+- Import du CV en PDF ou DOCX (5 Mo max), y compris les PDF scannés
+- Offre d'emploi collée en texte ou importée en fichier
+- Analyse de compatibilité avant génération, avec confirmation des
+  compétences que vous possédez sans les avoir écrites dans le CV
+- Trois tons d'écriture : Classique, Dynamique, Exécutif
+- Aperçu A4 éditable, historique local des lettres, mode sombre
+- Export PDF et Word
 
-**Prerequisites:**  Node.js
+## Confidentialité et sécurité
 
+- Les CV sont traités **en mémoire uniquement** : aucun fichier n'est écrit
+  sur le disque ni conservé après la requête
+- Validation des fichiers par signature réelle (octets magiques), garde
+  anti « zip bomb » et refus des documents contenant des macros
+- Protection contre les abus : limite de requêtes IA par IP (10 min et
+  quotidienne) et refus des appels API venant d'autres sites
+- L'IA n'invente aucune compétence ni expérience : elle utilise uniquement
+  le contenu du CV et de l'offre, et signale les informations manquantes
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Stack technique
+
+- **Front-end** : React 19, TypeScript, Vite, Tailwind CSS 4, Lucide
+- **Back-end** : Express (fonction serverless Vercel), Multer, Zod
+- **IA** : Google Gemini (`@google/genai`), réponses JSON structurées
+- **Documents** : unpdf (PDF), Mammoth (DOCX), jsPDF et docx (export)
+
+## Lancer en local
+
+```bash
+npm install
+cp .env.example .env.local   # puis renseigner GEMINI_API_KEY
+npm run dev
+```
+
+Variables d'environnement :
+
+| Variable         | Requise | Description                                      |
+| ---------------- | ------- | ------------------------------------------------ |
+| `GEMINI_API_KEY` | Oui     | Clé API Google Gemini                            |
+| `GEMINI_MODEL`   | Non     | Modèle Gemini (défaut : `gemini-3.5-flash-lite`) |
+
+## Déploiement
+
+Le projet est déployé sur Vercel : le front-end Vite est servi en statique
+et `api/[...path].ts` expose l'application Express en fonction serverless.
+Pensez à définir `GEMINI_API_KEY` (et éventuellement `GEMINI_MODEL`) dans
+les variables d'environnement du projet Vercel, puis redéployer.
+
+---
+
+Projet réalisé par [Hamadin El Mostapha](https://github.com/hamadin-el-mostapha),
+étudiant en développement digital au CMC Béni Mellal.

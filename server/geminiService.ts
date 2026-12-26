@@ -7,11 +7,11 @@ import type {
 } from '../src/types/letter.ts';
 import type { ParsedDocument } from './documentParser.ts';
 
-const DEFAULT_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-helium';
+const DEFAULT_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+  httpOptions: { headers: { 'User-Agent': 'lettmotes' } },
 });
 
 const ResponseSchema = z.object({
@@ -602,13 +602,6 @@ ${params.cvDocument.text}
 ${params.jobOfferText}
 </job_offer_document>${regenClause}`;
   }
-console.log('[LettMotes Debug]', {
-  model: DEFAULT_MODEL,
-  inputType: Array.isArray(inputPayload) ? 'multimodal' : 'text',
-  cvLength: params.cvDocument.text.length,
-  jobOfferLength: params.jobOfferText.length,
-  payloadBlocks: Array.isArray(inputPayload) ? inputPayload.length : 1,
-});
   const maxAttempts = 2;
   let lastError: unknown;
 
