@@ -1,12 +1,16 @@
 import {
   AlertCircle,
+  Building2,
   Check,
   Clock,
   Copy,
   Download,
   Eye,
   FileDown,
+  Globe,
+  Loader2,
   Lock,
+  MapPin,
   PencilLine,
   RefreshCw,
   Send,
@@ -28,6 +32,7 @@ import type {
   GeneratedLetterResponse,
   LetterAnalysis,
   CompatibilityAnalysis,
+  CompanyResearchResult,
   LetterFont,
   SavedLetterEntry,
   WritingTone,
@@ -74,6 +79,15 @@ export default function App() {
 
 const [confirmedSkills, setConfirmedSkills] = useState<string[]>([]);
 const [isAnalyzing, setIsAnalyzing] = useState(false);
+// Recherche automatique de l'entreprise : nom extrait de l'offre par l'IA,
+// modifiable par le candidat si l'IA s'est trompée
+const [companyName, setCompanyName] = useState('');
+const [companyCity, setCompanyCity] = useState('');
+const [candidateCity, setCandidateCity] = useState('');
+const [companyResearch, setCompanyResearch] =
+  useState<CompanyResearchResult | null>(null);
+const [isResearching, setIsResearching] = useState(false);
+const [researchError, setResearchError] = useState<string | null>(null);
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [loadingIndex, setLoadingIndex] = useState(0);
@@ -140,6 +154,60 @@ const [isAnalyzing, setIsAnalyzing] = useState(false);
     }
   };
 
+  const handleResearch = async (
+    nameOverride?: string,
+    cityOverride?: string,
+    candidateCityOverride?: string
+  ) => {
+    const name = (nameOverride ?? companyName).trim();
+    if (name.length < 2) {
+      setResearchError("Indiquez le nom de l'entreprise pour lancer la recherche.");
+      return;
+    }
+    setIsResearching(true);
+    setResearchError(null);
+    try {
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 45000);
+      let response: Response;
+      try {
+        response = await fetch('/api/company-research', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            companyName: name,
+            city: (cityOverride ?? companyCity).trim(),
+            candidateCity: (candidateCityOverride ?? candidateCity).trim(),
+          }),
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+      const payload = (await response.json().catch(() => null)) as
+        | { research?: CompanyResearchResult; error?: string }
+        | null;
+      if (!response.ok || !payload?.research) {
+        throw new Error(
+          payload?.error || 'La recherche sur l’entreprise a échoué.'
+        );
+      }
+      setCompanyResearch(payload.research);
+      if (payload.research.city) setCompanyCity(payload.research.city);
+      if (payload.research.candidateCity) {
+        setCandidateCity(payload.research.candidateCity);
+      }
+    } catch (err) {
+      setResearchError(
+        err instanceof Error
+          ? err.message
+          : 'La recherche sur l’entreprise a échoué. Vous pouvez générer la lettre sans elle.'
+      );
+    } finally {
+      setIsResearching(false);
+    }
+  };
+
   const handleGenerate = async (isRegenerate = false) => {
     setErrorMessage(null);
 
@@ -165,6 +233,26 @@ const [isAnalyzing, setIsAnalyzing] = useState(false);
       formData.append('jobOfferText', jobOfferText.trim());
       formData.append('tone', tone);
       formData.append('confirmedSkills', JSON.stringify(confirmedSkills));
+      if (companyName.trim() || companyResearch) {
+        formData.append(
+          'companyResearch',
+          JSON.stringify({
+            ...(companyResearch ?? {
+              found: false,
+              websiteUrl: '',
+              activityExcerpt: '',
+              region: '',
+              country: '',
+              addressLine: '',
+              sourceUrls: [],
+              message: '',
+            }),
+            companyName: companyName.trim(),
+            city: companyCity.trim(),
+            candidateCity: candidateCity.trim(),
+          })
+        );
+      }
       if (jobOfferFile) {
         formData.append('jobOfferFile', jobOfferFile);
       }
@@ -277,6 +365,8 @@ const [isAnalyzing, setIsAnalyzing] = useState(false);
     setErrorMessage(null);
     setCompatibilityAnalysis(null);
     setConfirmedSkills([]);
+    setCompanyResearch(null);
+    setResearchError(null);
 
     if (!cvFile) {
       setErrorMessage('Veuillez importer votre CV avant de lancer l’analyse.');
@@ -337,6 +427,17 @@ const [isAnalyzing, setIsAnalyzing] = useState(false);
       }
 
       setCompatibilityAnalysis(payload.analysis);
+      const detectedName = payload.analysis.companyName?.trim() || '';
+      const detectedCity = payload.analysis.companyCity?.trim() || '';
+      const detectedCandidateCity =
+        payload.analysis.candidateCity?.trim() || '';
+      setCompanyName(detectedName);
+      setCompanyCity(detectedCity);
+      setCandidateCity(detectedCandidateCity);
+      // Le site cherche lui-même le site officiel de l'entreprise
+      if (detectedName.length >= 2) {
+        void handleResearch(detectedName, detectedCity, detectedCandidateCity);
+      }
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         setErrorMessage(
@@ -527,6 +628,119 @@ const [isAnalyzing, setIsAnalyzing] = useState(false);
 
     <div className="rounded-lg bg-white/70 p-3 text-xs leading-relaxed text-[#334155] dark:bg-[#0B1224]/70 dark:text-[#CBD5E1]">
       {compatibilityAnalysis.compatibilitySummary}
+    </div>
+
+    {/* Recherche automatique de l'entreprise */}
+    <div className="space-y-3 rounded-lg border border-[#BFDBFE] bg-white/70 p-3 dark:border-[#244169] dark:bg-[#0B1224]/70">
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-[#172554] dark:text-white">
+        <Building2 className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+        Entreprise détectée — recherche automatique
+      </p>
+      <p className="text-[11px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
+        LettMotes cherche le site officiel de l'entreprise et lit son activité
+        pour personnaliser la lettre. Corrigez le nom si l'IA s'est trompée,
+        puis relancez la recherche.
+      </p>
+      <div className="space-y-2">
+        <label className="block">
+          <span className="mb-1 block text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1]">
+            Nom de l'entreprise
+          </span>
+          <input
+            type="text"
+            value={companyName}
+            onChange={(event) => setCompanyName(event.target.value)}
+            placeholder="Ex. OCP Group"
+            className="w-full rounded-lg border border-[#DBEAFE] bg-white px-2.5 py-2 text-xs text-[#172554] outline-none focus:border-[#2563EB] dark:border-[#244169] dark:bg-[#0B1224] dark:text-white"
+          />
+        </label>
+        <div className="grid grid-cols-2 gap-2">
+          <label className="block">
+            <span className="mb-1 block text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1]">
+              Ville de l'entreprise
+            </span>
+            <input
+              type="text"
+              value={companyCity}
+              onChange={(event) => setCompanyCity(event.target.value)}
+              placeholder="Ex. Casablanca"
+              className="w-full rounded-lg border border-[#DBEAFE] bg-white px-2.5 py-2 text-xs text-[#172554] outline-none focus:border-[#2563EB] dark:border-[#244169] dark:bg-[#0B1224] dark:text-white"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-[11px] font-medium text-[#475569] dark:text-[#CBD5E1]">
+              Votre ville
+            </span>
+            <input
+              type="text"
+              value={candidateCity}
+              onChange={(event) => setCandidateCity(event.target.value)}
+              placeholder="Ex. Béni Mellal"
+              className="w-full rounded-lg border border-[#DBEAFE] bg-white px-2.5 py-2 text-xs text-[#172554] outline-none focus:border-[#2563EB] dark:border-[#244169] dark:bg-[#0B1224] dark:text-white"
+            />
+          </label>
+        </div>
+      </div>
+      <button
+        type="button"
+        disabled={isResearching || companyName.trim().length < 2}
+        onClick={() => void handleResearch()}
+        className="inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-white px-3 py-2 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#EFF6FF] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#60A5FA] dark:bg-[#0D172E] dark:text-[#60A5FA] dark:hover:bg-[#172B4D]"
+      >
+        {isResearching ? (
+          <>
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            Recherche du site officiel…
+          </>
+        ) : (
+          <>
+            <Globe className="h-3.5 w-3.5" />
+            Rechercher l'entreprise
+          </>
+        )}
+      </button>
+      {researchError && (
+        <p className="text-[11px] leading-relaxed text-red-600 dark:text-red-400">
+          {researchError}
+        </p>
+      )}
+      {companyResearch && !isResearching && (
+        companyResearch.found ? (
+          <div className="space-y-1 text-[11px] leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
+            <p className="flex items-center gap-1.5 font-medium text-green-700 dark:text-green-400">
+              <Check className="h-3.5 w-3.5" />
+              Site officiel trouvé et lu
+            </p>
+            <p className="break-all">
+              <a
+                href={companyResearch.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#2563EB] underline dark:text-[#60A5FA]"
+              >
+                {companyResearch.websiteUrl}
+              </a>
+            </p>
+            {companyResearch.city && (
+              <p className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#2563EB] dark:text-[#60A5FA]" />
+                {companyResearch.city}
+                {companyResearch.region ? `, ${companyResearch.region}` : ''}
+                {companyResearch.country ? `, ${companyResearch.country}` : ''}
+              </p>
+            )}
+            <p className="text-[#64748B] dark:text-[#94A3B8]">
+              La lettre mentionnera l'activité réelle de l'entreprise, sans
+              rien inventer.
+            </p>
+          </div>
+        ) : (
+          <p className="text-[11px] leading-relaxed text-amber-700 dark:text-amber-400">
+            {companyResearch.message} Vérifiez le nom ci-dessus ou générez la
+            lettre sans recherche.
+          </p>
+        )
+      )}
     </div>
   </div>
 )}
